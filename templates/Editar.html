@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Editar Usuario</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="/static/edus.css">
+</head>
+<body class="d-flex align-items-center justify-content-center vh-100" style="background-color: #f4f7f6;">
+
+    <form class="form" action="{{ url_for('actualizar_usuario', id=usuario.IdUsuario) }}" method="POST">
+        <p class="form-title">Editar Usuario</p>
+        
+        <label class="label">
+            <span class="title">Nombre de Usuario</span>
+            <input type="text" name="txtUsuario" class="input-field" value="{{ usuario.Usuario }}" required>
+        </label>
+
+        <label class="label">
+            <span class="title">Contraseña</span>
+            <input type="text" name="txtPassword" class="input-field" value="{{ usuario.Password }}" required>
+        </label>
+
+        <div class="split">
+            <label class="label">
+                <span class="title">Rol</span>
+                <select class="input-field" name="txtRol" required>
+                    <option value="Administrador" {% if usuario.Rol == 'Administrador' %}selected{% endif %}>Administrador</option>
+                    <option value="Empleado" {% if usuario.Rol == 'Empleado' %}selected{% endif %}>Empleado</option>
+                </select>
+            </label>
+
+            <label class="label">
+                <span class="title">Documento</span>
+                <input type="number" name="numDocumento" class="input-field" value="{{ usuario.DocumentoEmpleado }}" required>
+            </label>
+        </div>
+
+        <div class="button-group">
+            <button type="submit" class="checkout-btn">Actualizar Usuario</button>
+            <a href="{{ url_for('inicio') }}" class="cancel-btn">Cancelar y Volver</a>
+        </div>
+    </form>
+
+</body>
+</html>

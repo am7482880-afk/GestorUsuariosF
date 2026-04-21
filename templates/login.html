@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <title>Iniciar Sesión</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='Login.css') }}">
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background-color: #1f2029; 
+            margin: 0;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <h1 class="title">INICIAR SESIÓN</h1>
+        
+        <form action="{{ url_for('login_form') }}" method="POST">
+            <div class="field">
+                <svg class="input-icon" viewBox="0 0 24 24" xmlns="http://w3.org"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"></path></svg>
+                <input type="text" class="input-field" name="Usuario" placeholder="Usuario" required>
+            </div>
+
+            <div class="field">
+                <svg class="input-icon" viewBox="0 0 24 24" xmlns="http://w3.org"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zM9 6c0-1.66 1.34-3 3-3s3 1.34 3 3v2H9V6zm9 14H6V10h12v10zm-6-3c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2z"></path></svg>
+                <input type="password" class="input-field" name="Contraseña" placeholder="Contraseña" required> 
+            </div>
+
+            <button type="submit" class="btn">Entrar</button>
+            
+            <a href="#" class="btn-link">¿Olvidaste tu contraseña?</a>
+        </form>
+        
+        {% with messages = get_flashed_messages(with_categories=true) %}
+          {% if messages %}
+            {% for category, message in messages %}
+              <div class="alert alert-{{ category }} mt-3" style="font-size: 0.7em;">{{ message }}</div>
+            {% endfor %}
+          {% endif %}
+        {% endwith %}
+    </div>
+
+</body>
+</html>

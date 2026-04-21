@@ -1,0 +1,92 @@
+/* Colores extraídos de tu imagen:
+   Primario: #4F51E3 (Azul vibrante)
+   Secundario: #AE4FE3 (Púrpura)
+   Acento: #DF4FE3 (Rosa/Magenta)
+   Fondo claro: #B29BE3 (Lavanda suave)
+*/
+
+.card {
+ width: 280px;
+ padding: 1.9rem 1.2rem;
+ text-align: center;
+ background: #4F51E3; 
+ border-radius: 8px;
+ margin: auto;
+ box-shadow: 0 10px 30px rgba(79, 81, 227, 0.3);
+}
+
+.field {
+ margin-top: .5rem;
+ display: flex;
+ align-items: center;
+ justify-content: center;
+ gap: .5em;
+ background-color: rgba(255, 255, 255, 0.15); 
+ border-radius: 4px;
+ padding: .5em 1em;
+}
+
+.input-icon {
+ height: 1em;
+ width: 1em;
+ fill: #B29BE3; 
+}
+
+.input-field {
+ background: none;
+ border: none;
+ outline: none;
+ width: 100%;
+ color: #ffffff;
+}
+
+.input-field::placeholder {
+ color: #B29BE3;
+}
+
+.title {
+ margin-bottom: 1rem;
+ font-size: 1.5em;
+ font-weight: 500;
+ color: #ffffff;
+}
+
+.btn {
+ margin: 1rem 0;
+ border: none;
+ border-radius: 4px;
+ font-weight: bold;
+ font-size: .8em;
+ text-transform: uppercase;
+ padding: 0.6em 1.2em;
+ background-color: #AE4FE3; 
+ color: #ffffff;
+ box-shadow: 0 8px 24px 0 rgba(174, 79, 227, 0.4);
+ transition: all .3s ease-in-out;
+ cursor: pointer;
+ width: 100%;
+}
+
+.btn-link {
+ color: #B29BE3;
+ display: block;
+ font-size: .75em;
+ transition: color .3s ease-out;
+ text-decoration: none;
+}
+
+.field input:focus::placeholder {
+ opacity: 0;
+ transition: opacity .3s;
+}
+
+.btn:hover {
+ background-color: #DF4FE3; 
+ color: #ffffff;
+ box-shadow: 0 8px 24px 0 rgba(223, 79, 227, 0.5);
+ transform: translateY(-2px);
+}
+
+.btn-link:hover {
+ color: #ffffff;
+}

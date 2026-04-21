@@ -1,0 +1,85 @@
+/* Paleta de la imagen: 
+   Azul: #4F51E3 | Púrpura Claro: #A84FE3 | Púrpura Medio: #7E4FE3 
+   Azul Cielo: #4F80E3 | Rosa/Magenta: #DF4FE3 
+*/
+
+body {
+    background-color: #f4f6ff; 
+    font-family: 'Segoe UI', sans-serif;
+}
+
+.card {
+    background-color: #ffffff;
+    border-radius: 20px;
+    border: none;
+    box-shadow: 0 10px 25px rgba(79, 81, 227, 0.1);
+}
+
+h1 { 
+    color: #4F51E3;
+    font-weight: 800;
+}
+
+h2 { 
+    color: #A84FE3 !important;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.btn {
+    border-radius: 12px;
+    padding: 10px 24px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    border: none;
+    color: white !important;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.1);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.btn-success { background-color: #4F80E3; } 
+.btn-primary { background-color: #7E4FE3; } 
+.btn-danger { background-color: #DF4FE3; }  
+
+.table-container {
+    background-color: #ffffff;
+    border-radius: 20px;
+    overflow: hidden; 
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+    margin-top: 25px;
+}
+
+.table { margin-bottom: 0; }
+
+.table thead th {
+    background-color: #4F51E3 !important; 
+    color: #ffffff !important;
+    padding: 18px;
+    font-size: 0.85rem;
+    border: none;
+}
+
+.table tbody td {
+    padding: 16px;
+    border-bottom: 1px solid #f0f0f0;
+    vertical-align: middle;
+    color: #444;
+}
+
+.table-striped>tbody>tr:nth-of-type(odd)>* {
+    background-color: #f9f8ff; 
+}
+
+.table-striped>tbody>tr:nth-of-type(even)>* {
+    background-color: #ffffff;
+}
+
+.user-highlight {
+    color: #7E4FE3;
+    font-weight: 700;
+}

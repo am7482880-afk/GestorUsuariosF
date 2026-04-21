@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <title>Principal - Gestor</title>
+    <meta charset="UTF-8">
+    <!-- Corregí los enlaces de Bootstrap para que los estilos y modales funcionen correctamente -->
+    <link href="https://jsdelivr.net" rel="stylesheet">
+ 
+    <link rel="stylesheet" href="{{url_for('static', filename='style.css')}}">
+</head>
+
+<body>
+
+    <div class="container mt-5">
+        <!-- Tarjeta de bienvenida -->
+        <div class="card p-4">
+            <h1 class="text-center mb-4">Bienvenido al Gestor de Usuarios</h1>
+
+            <div class="d-flex justify-content-center gap-3 mb-4">
+                <button type="button" class="btn btn-success" data-bs-toggle="modal" data-bs-target="#myModal">
+                    Registrar Usuario
+                </button>
+
+                <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#myModalem">
+                    Registrar Empleado
+                </button>
+
+                <a href="{{ url_for('salir')}}" class="btn btn-danger">
+                    Cerrar sesión
+                </a>
+            </div>
+
+            <hr style="opacity: 0.1;">
+
+            <h2 class="text-center mt-3">USUARIOS REGISTRADOS</h2>
+        </div>
+
+        {% include 'registarusu.html' %}
+        {% include 'registrarem.html' %}
+
+        <!-- Tabla Usuarios -->
+        <div class="table-container mt-3">
+            <div class="table-responsive">
+                <table class="table table-striped">
+                    <thead class="table-dark">
+                        <tr>
+                            <th>Usuario</th>
+                            <th>Rol</th>
+                            <th>Documento</th>
+                            <th class="text-center">Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for usuario in usuarios %}
+                        <tr>
+                            <td>{{ usuario['Usuario'] }}</td>
+                            <td>{{ usuario['Rol'] }}</td>
+                            <td>{{ usuario['DocumentoEmpleado'] }}</td>
+                            <td class="text-center">
+                                <a href="{{ url_for('eliminar_usuario', id=usuario['IdUsuario']) }}" class="btn btn-danger btn-sm">
+                                    Eliminar
+                                </a>
+                                <a href="{{ url_for('editar_usuario', id=usuario['IdUsuario']) }}" class="btn btn-primary btn-sm">
+                                    Editar
+                                </a>                              
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <h2 class="text-center mt-5">EMPLEADOS REGISTRADOS</h2>
+        <div class="table-container mt-3 mb-5">
+            <div class="table-responsive">
+                <table class="table table-striped">
+                    <thead class="table-dark">
+                        <tr>
+                            <th>Código</th>
+                            <th>Documento</th>
+                            <th>Nombre</th>
+                            <th>Apellido</th>
+                            <th>Cargo</th>
+                            <th>Departamento</th>
+                            <th>Salario Base</th>
+                            <th>Horas Extras</th>
+                            <th>Bonificación</th>
+                            <th>Salario Neto</th>
+                            <th class="text-center">Opciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for empleado in empleados %}
+                        <tr>
+                            <td>{{ empleado['IdEmpleado'] }}</td>
+                            <td>{{ empleado['DocumentoEmpleado'] }}</td>
+                            <td>{{ empleado['NombreEmpleado'] }}</td>
+                            <td>{{ empleado['ApellidoEmpleado'] }}</td>
+                            <td>{{ empleado['Cargo'] }}</td>
+                            <td>{{ empleado['NombreArea'] }}</td>
+                            <td>{{ empleado['SalarioB'] }}</td>
+                            <td>{{ empleado['HorasExtras'] }}</td>
+                            <td>{{ empleado['Bonificacion'] }}</td>
+                            <td><strong>{{ empleado['SalarioNeto'] }}</strong></td>
+                            <td class="text-center">
+                                <div class="d-flex gap-1 justify-content-center">
+                                    <a href="{{ url_for('editar_empleado', id=empleado.IdEmpleado) }}" class="btn btn-warning btn-sm">Editar</a>
+                                    <a href="{{ url_for('eliminar_empleado', id=empleado['IdEmpleado']) }}" class="btn btn-danger btn-sm">Eliminar</a>
+                                </div>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+<script src="https://jsdelivr.net"></script>
+</body>
+
+</html>
