@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Actualizar Perfil</title>
+</head>
+<body>
+    <form class="form" action="{{ url_for('editar_perfil_empleado') }}" method="POST">
+        <p class="form-title">Mis Datos Personales</p>
+
+        <div class="split">
+        <label class="label">
+            <span class="title">Nombre</span>
+            <input type="text" name="nombre" value="{{ emp[2] }}" class="input-field" required>
+        </label>
+
+        <label class="label">
+            <span class="title">Apellido</span>
+            <input type="text" name="apellido" value="{{ emp[3] }}" class="input-field" required>
+        </label>
+    </div>
+
+    <label class="label">
+        <span class="title">Cargo Actual</span>
+        <input type="text" name="cargo" value="{{ emp[4] }}" class="input-field" required>
+    </label>
+
+    <label class="label">
+        <span class="title">Departamento / Área</span>
+        <select class="input-field" name="id_area" required>
+            <option value="" disabled>Seleccione su área...</option>
+            {% for d in departamentos %}
+                <option value="{{ d[0] }}" {% if dept_actual == d[0] %}selected{% endif %}>
+                    {{ d[1] }}
+                </option>
+            {% endfor %}
+        </select>
+    </label>
+
+    <div class="button-group mt-3">
+        <button type="submit" class="checkout-btn">Guardar Cambios</button>
+        <a href="{{ url_for('agregar_empleado') }}" class="cancel-btn text-center" style="text-decoration: none; display: flex; align-items: center; justify-content: center;">
+            Cancelar y Volver
+        </a>
+    </div>
+</form>
+</body>
+</html>

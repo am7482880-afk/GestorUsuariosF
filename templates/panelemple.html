@@ -1,38 +1,81 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
-
-<head>
+  <head>
     <title>Panel de Empleado</title>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="{{url_for('static', filename='style.css')}}">
-</head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="{{url_for('static', filename='style.css')}}" />
+  </head>
 
-<body>
-
+  <body>
     <div class="container mt-5">
-        <div class="card p-5 shadow-sm">
-            <h1 class="text-center mb-4">Bienvenido, {{ usuario }}</h1>
-            <p class="text-center text-muted">¿Qué deseas hacer hoy?</p>
+      <div class="card p-5 shadow-sm">
+        <h1 class="text-center mb-4">Bienvenido, {{ emp.NombreEmpleado }}</h1>
+        <hr style="opacity: 0.1" />
 
-            <hr style="opacity: 0.1;">
+        <div class="d-flex justify-content-center gap-4 mt-4">
+          <a
+            href="{{ url_for('editar_perfil_empleado') }}"
+            class="btn btn-primary btn-lg px-4"
+          >
+            Actualizar Datos
+          </a>
 
-            <div class="d-flex justify-content-center gap-4 mt-4">
-                
-                <a href="" class="btn btn-primary btn-lg px-4">
-                    Actualizar Datos
-                </a>
-
-                <a href="{{ url_for('salir') }}" class="btn btn-danger btn-lg px-4">
-                    Cerrar sesión
-                </a>
-                
-            </div>
+          <a href="{{ url_for('salir') }}" class="btn btn-danger btn-lg px-4">
+            Cerrar sesión
+          </a>
         </div>
+      </div>
+
+
+      <h2 class="text-center mt-5">MIS DATOS LABORALES</h2>
+<div class="table-container mt-3 mb-5">
+    <div class="table-responsive">
+        <table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Nombre</th>
+            <th>Apellido</th>
+            <th>Cargo</th>
+            <th>Departamento</th>
+            <th>Horas Extras</th>
+            <th>Bonificación</th>
+            <th>Salario Bruto</th>
+            <th>Salario Neto</th>
+        </tr>
+    </thead>
+        <tbody>
+        {% if emp %}
+        <tr>
+            <td>{{ emp.NombreEmpleado }}</td>
+            <td>{{ emp.ApellidoEmpleado }}</td>
+            <td>{{ emp.Cargo }}</td>
+            <td>{{ emp.NombreArea }}</td>
+            <td>{{ emp.HorasExtras }}</td>
+            <td>$ {{ "{:,.0f}".format(emp.Bonificacion or 0) }}</td>
+            <td>
+                {% set bruto = (emp.SalarioB or 0) + ((emp.HorasExtras or 0) * 3000) + (emp.Bonificacion or 0) %}
+                $ {{ "{:,.0f}".format(bruto) }}
+            </td>
+            <td>$ {{ "{:,.0f}".format(emp.SalarioNeto or 0) }}</td>
+        </tr>
+        {% else %}
+        <tr>
+            <td colspan="8">No se encontró información de empleado vinculada a este usuario.</td>
+        </tr>
+        {% endif %}
+    </tbody>
+        </table>
+    </div>
+</div>
+    </div>
+</div>
     </div>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-</body>
-
+  </body>
 </html>

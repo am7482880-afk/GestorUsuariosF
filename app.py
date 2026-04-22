@@ -16,23 +16,34 @@ def login_form():
     password_input = request.form['Contraseña']
 
     con = conectar()
-    cursor = con.cursor() 
+    cursor = con.cursor(dictionary=True) 
     sql = "SELECT * FROM Usuarios WHERE Usuario=%s AND Password=%s"
     cursor.execute(sql, (user_input, password_input))
     user_data = cursor.fetchone()
-    cursor.close()
-    con.close()
 
     if user_data:
-      
-        session['usuario'] = user_data[1]
-        session['rol'] = user_data[3] 
+        session['usuario'] = user_data['Usuario']
+        session['rol'] = user_data['Rol']
         
-        if user_data[3].lower() == "administrador":
-            return redirect(url_for('inicio')) 
+        if user_data['Rol'].lower() == "administrador":
+            cursor.close()
+            con.close()
+            return redirect(url_for('inicio'))
         else:
-            return render_template('panelemple.html', usuario=session['usuario'])
+            sql_emp = """
+                SELECT e.*, d.NombreArea 
+                FROM Empleados e 
+                LEFT JOIN Departamento d ON e.IdDepartamento = d.IdDepartamento
+                WHERE e.DocumentoEmpleado = %s"""
+            cursor.execute(sql_emp, (user_data['DocumentoEmpleado'],))
+            empleado_data = cursor.fetchone()
+            
+            cursor.close()
+            con.close()
+            return render_template('panelEmple.html', emp=empleado_data)
     else:
+        cursor.close()
+        con.close()
         flash("Usuario o contraseña incorrectos", "danger") 
         return redirect(url_for('login'))
 
@@ -282,6 +293,93 @@ def actualizar_empleado(id):
     flash("Empleado actualizado correctamente", "success")
     return redirect(url_for('inicio'))
 
+from flask import Flask, render_template, session, redirect, url_for
+
+@app.route('/mi_perfil')
+def mi_perfil():
+    id_empleado = session.get('id_usuario') 
+    
+    if not id_empleado:
+        return redirect(url_for('login'))
+
+    con = conectar()
+    cursor = con.cursor()
+    
+    sql = """SELECT E.NombreEmpleado, E.ApellidoEmpleado, E.Cargo, D.NombreArea, 
+             E.HorasExtras, E.Bonificacion, (E.SalarioB + (E.HorasExtras * 3000) + E.Bonificacion) as Bruto, 
+             E.SalarioNeto 
+             FROM Empleados E 
+             INNER JOIN Departamento D ON E.IdDepartamento = D.IdDepartamento 
+             WHERE E.IdEmpleado = %s"""
+    
+    cursor.execute(sql, (id_empleado,))
+    empleado = cursor.fetchone()
+    cursor.close()
+    con.close()
+
+    return render_template('panelEmple.html', emp=empleado)
+
+
+
+@app.route('/editar_perfil_empleado', methods=['GET', 'POST'])
+def editar_perfil_empleado():
+    if 'usuario' not in session:
+        return redirect(url_for('login'))
+
+    conn = conectar()
+    cursor = conn.cursor()
+
+    # 1. Documento del empleado
+    cursor.execute("SELECT DocumentoEmpleado FROM usuarios WHERE usuario = %s", (session['usuario'],))
+    res = cursor.fetchone()
+    if not res: return "Error: Usuario no encontrado", 404
+    documento = res[0]
+
+    if request.method == 'POST':
+        nombre   = request.form['nombre']
+        apellido = request.form['apellido']
+        cargo    = request.form['cargo']
+        id_dept  = request.form['id_area']
+
+        cursor.execute("""
+            UPDATE empleados 
+            SET NombreEmpleado=%s, ApellidoEmpleado=%s, Cargo=%s, IdDepartamento=%s 
+            WHERE DocumentoEmpleado=%s
+        """, (nombre, apellido, cargo, id_dept, documento))
+        
+        conn.commit()
+        cursor.close()
+        conn.close()
+        flash('Datos actualizados', 'success')
+        return redirect(url_for('panel_empleado'))
+
+    # 2. Obtener datos para mostrar (GET)
+    cursor.execute("SELECT * FROM empleados WHERE DocumentoEmpleado = %s", (documento,))
+    empleado = cursor.fetchone()
+
+    # IMPORTANTE: Revisa si los nombres de columna en tu tabla departamentos
+    # son 'IdDepartamento' y 'NombreDepartamento'. 
+    # Si te da error aquí, usa: SELECT * FROM departamentos
+    try:
+        cursor.execute("SELECT IdDepartamento, NombreArea FROM departamentos")
+        lista_depts = cursor.fetchall()
+    except:
+        # Si falla, es porque las columnas se llaman distinto. 
+        # Ajusta esto según lo que veas en MySQL Workbench.
+        lista_depts = []
+
+    # El índice 11 es IdDepartamento en tu tabla empleados
+    dept_id_actual = empleado[11] if empleado else None
+
+    cursor.close()
+    conn.close()
+
+    return render_template(
+        'actualizaem.html',
+        emp=empleado,
+        departamentos=lista_depts,
+        dept_actual=dept_id_actual
+    )
 
 
 @app.route('/salir')        
