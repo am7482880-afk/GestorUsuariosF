@@ -31,7 +31,7 @@ def login_form():
         if user_data[3].lower() == "administrador":
             return redirect(url_for('inicio')) 
         else:
-            return f"Bienvenido empleado {session['usuario']}. <a href='/salir'>Salir</a>"
+            return render_template('panelemple.html', usuario=session['usuario'])
     else:
         flash("Usuario o contraseña incorrectos", "danger") 
         return redirect(url_for('login'))
